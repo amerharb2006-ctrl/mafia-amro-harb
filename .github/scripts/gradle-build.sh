@@ -11,6 +11,7 @@ SUMMARY="${GITHUB_STEP_SUMMARY:-/dev/null}"
 GRADLE_CMD="${GRADLE_CMD:-gradle}"
 LABEL="${VERSION_LABEL:-build}"
 mkdir -p "$OUTDIR"
+mkdir -p "$PROJ/src"; [ -f "$PROJ/src/debug.keystore" ] || keytool -genkeypair -v -keystore "$PROJ/src/debug.keystore" -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US"
 
 # local.properties: point at the runner's Android SDK and pass your Gemini key if you set one.
 LP="$PROJ/local.properties"
